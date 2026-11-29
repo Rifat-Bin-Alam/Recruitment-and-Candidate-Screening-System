@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="card-body p-4">
-                    <form asp-action="Create" method="post" id="createCircularForm">
+                    <form asp-action="Create" method="post" id="createCircularForm" onsubmit="return false;">
                         @Html.AntiForgeryToken()
 
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger small p-3 mb-4 rounded-3" role="alert"></div>
@@ -52,10 +52,11 @@
                             <a asp-action="Index" class="btn btn-outline-secondary px-3 w-100 w-sm-auto order-2 order-sm-1">
                                 <i class="bi bi-x-circle me-1"></i>Cancel &amp; Return
                             </a>
-                            <button type="submit" class="btn btn-primary px-4 shadow-sm w-100 w-sm-auto order-1 order-sm-2">
-                                <i class="bi bi-check2-circle me-1"></i>Save Draft &amp; Continue
+                            <button type="button" class="btn btn-primary px-4 shadow-sm w-100 w-sm-auto order-1 order-sm-2 ts-crud-disabled" disabled aria-disabled="true" title="Disabled to prevent unauthorized database access">
+                                <i class="bi bi-lock-fill me-1"></i>Save Draft &amp; Continue
                             </button>
                         </div>
+                        <partial name="_DemoReadOnlyNotice" />
                     </form>
                 </div>
             </div>

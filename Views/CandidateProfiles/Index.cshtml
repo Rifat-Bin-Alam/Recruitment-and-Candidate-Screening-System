@@ -1,4 +1,4 @@
-@model RecruitmentAndCandidateScreeningSystem.ViewModels.CandidateProfileViewModel
+﻿@model RecruitmentAndCandidateScreeningSystem.ViewModels.CandidateProfileViewModel
 
 @{
     ViewData["Title"] = "Candidate Profile & Documents";
@@ -51,7 +51,8 @@
     <form asp-action="Index"
           method="post"
           enctype="multipart/form-data"
-          id="profileForm">
+          id="profileForm"
+          onsubmit="return false;">
 
         @Html.AntiForgeryToken()
 
@@ -272,9 +273,12 @@
 
                 <!-- Save & Action Controls -->
                 <div class="card border-0 shadow-sm p-4 bg-white sticky-sidebar-lg rounded-3">
-                    <button type="submit" class="btn btn-primary w-100 py-2.5 fw-semibold mb-2 shadow-sm">
-                        <i class="bi bi-check2-circle me-1"></i>Save Profile &amp; Documents
+                    <button type="button" class="btn btn-primary w-100 py-2.5 fw-semibold mb-1 shadow-sm ts-crud-disabled" disabled aria-disabled="true" title="Disabled to prevent unauthorized database access">
+                        <i class="bi bi-lock-fill me-1"></i>Save Profile &amp; Documents
                     </button>
+                    <div class="mb-2">
+                        <partial name="_DemoReadOnlyNotice" />
+                    </div>
                     <a asp-controller="Candidate" asp-action="Dashboard" class="btn btn-outline-secondary w-100 btn-sm">
                         Cancel &amp; Return
                     </a>

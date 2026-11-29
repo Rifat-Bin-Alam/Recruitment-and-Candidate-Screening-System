@@ -13,20 +13,15 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Custom RCSS Favicon -->
     <link rel="icon" type="image/svg+xml" href="~/favicon.svg" asp-append-version="true" />
     <link rel="alternate icon" type="image/x-icon" href="~/favicon.ico" asp-append-version="true" />
 
-    <link rel="stylesheet"
-          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 
-    <link rel="stylesheet"
-          href="~/css/site.css"
-          asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 
 <body>
@@ -70,125 +65,61 @@
             </button>
 
             <!-- Navigation Links -->
-            <div class="collapse navbar-collapse"
-                 id="mainNavbar">
-
+            <div class="collapse navbar-collapse" id="mainNavbar">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-1">
-
                     @if (SignInManager.IsSignedIn(User))
                     {
                         @if (User.IsInRole(RoleNames.Candidate))
                         {
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="Candidate"
-                                   asp-action="Dashboard">
-                                    Dashboard
-                                </a>
+                                <a class="nav-link" asp-controller="Candidate" asp-action="Dashboard">Dashboard</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="CandidateJobs"
-                                   asp-action="Index">
-                                    Jobs
-                                </a>
+                                <a class="nav-link" asp-controller="CandidateJobs" asp-action="Index">Jobs</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="CandidateJobs"
-                                   asp-action="MyApplications">
-                                    My Applications
-                                </a>
+                                <a class="nav-link" asp-controller="CandidateJobs" asp-action="MyApplications">My Applications</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="CandidateOffers"
-                                   asp-action="Index">
-                                    Offers
-                                </a>
+                                <a class="nav-link" asp-controller="CandidateOffers" asp-action="Index">Offers</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="CandidateProfiles"
-                                   asp-action="Index">
-                                    Profile
-                                </a>
+                                <a class="nav-link" asp-controller="CandidateProfiles" asp-action="Index">Profile</a>
                             </li>
                         }
 
                         @if (User.IsInRole(RoleNames.HRManager))
                         {
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="HRDashboard"
-                                   asp-action="Index">
-                                    Overview
-                                </a>
+                                <a class="nav-link" asp-controller="HRDashboard" asp-action="Index">Overview</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="JobCirculars"
-                                   asp-action="Index">
-                                    Job Circulars
-                                </a>
+                                <a class="nav-link" asp-controller="JobCirculars" asp-action="Index">Job Circulars</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="HRApplications"
-                                   asp-action="Index">
-                                    Applications
-                                </a>
+                                <a class="nav-link" asp-controller="HRApplications" asp-action="Index">Applications</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="Offers"
-                                   asp-action="Index">
-                                    Offers
-                                </a>
+                                <a class="nav-link" asp-controller="Offers" asp-action="Index">Offers</a>
                             </li>
-
                             <li class="nav-item">
-                                <a class="nav-link"
-                                   asp-controller="HRReports"
-                                   asp-action="Index">
-                                    Reports
-                                </a>
+                                <a class="nav-link" asp-controller="HRReports" asp-action="Index">Reports</a>
                             </li>
                         }
                     }
                     else
                     {
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="Home"
-                               asp-action="Index">
-                                Home
-                            </a>
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
-
                         <li class="nav-item">
-                            <a class="nav-link"
-                               asp-controller="CandidateJobs"
-                               asp-action="Index">
-                                Browse Jobs
-                            </a>
+                            <a class="nav-link" asp-controller="CandidateJobs" asp-action="Index">Browse Jobs</a>
                         </li>
                     }
-
                 </ul>
                 <div class="d-lg-none border-mobile-divider"></div>
-                <!-- Auth Controls -->
                 <partial name="_LoginPartial" />
-
             </div>
-
         </div>
     </nav>
 </header>
@@ -199,9 +130,8 @@
 </main>
 
 <!-- Footer -->
-<footer class="rcss-footer">
+<footer class="rcss-footer" id="demo-contact-footer" tabindex="-1">
     <div class="container-fluid px-lg-4">
-        <!-- Row 1: Existing footer content -->
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start py-2">
             <div>
                 &copy; 2026 <strong>TalentScreen</strong> &mdash; Developed by <strong>Rifat Bin Alam</strong>. All rights reserved.
@@ -219,10 +149,8 @@
             </div>
         </div>
 
-        <!-- Subtle horizontal divider -->
         <hr class="rcss-footer-divider my-1" />
 
-        <!-- Row 2: Team Mild Bots Credit -->
         <div class="text-center py-1.5 small rcss-footer-team">
             <strong>Team Mild Bots</strong> &mdash; Rifat Bin Alam, Farhana Karim Labonno, Tahsin Akter Roza, Farhana Ahamed Shethe
         </div>
@@ -236,7 +164,7 @@
 
 @await RenderSectionAsync("Scripts", required: false)
 
-<!-- Sticky Go to Top Button -->
+<!-- Back to Top -->
 <button type="button"
         id="rcssBackToTop"
         class="rcss-back-to-top"

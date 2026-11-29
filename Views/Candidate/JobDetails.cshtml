@@ -188,9 +188,14 @@
                             </div>
                             Payment verification is required to finalize application screening.
                             <div class="mt-2">
-                                <a asp-controller="CandidateJobs" asp-action="PayNow" asp-route-id="@existingApp.Id" class="btn btn-warning btn-sm w-100 fw-semibold">
-                                    Proceed to Payment <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
+                                <button type="button"
+                                        class="btn btn-warning btn-sm w-100 fw-semibold ts-crud-disabled"
+                                        disabled
+                                        aria-disabled="true"
+                                        title="Disabled to prevent unauthorized database access">
+                                    <i class="bi bi-lock-fill me-1"></i>Proceed to Payment
+                                </button>
+                                <partial name="_DemoReadOnlyNotice" />
                             </div>
                         </div>
                     }
@@ -206,15 +211,16 @@
                         Applying will submit your current profile credentials, uploaded documents, and active CV to the HR recruitment team.
                     </div>
 
-                    <form asp-action="Apply"
-                          asp-route-id="@Model.Id"
-                          method="post"
-                          class="mb-3">
-                        @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-primary w-100 py-2.5 fw-semibold shadow-sm">
-                            <i class="bi bi-send me-1"></i>Apply for This Position
+                    <div class="mb-3">
+                        <button type="button"
+                                class="btn btn-primary w-100 py-2.5 fw-semibold shadow-sm ts-crud-disabled"
+                                disabled
+                                aria-disabled="true"
+                                title="Disabled to prevent unauthorized database access">
+                            <i class="bi bi-lock-fill me-1"></i>Apply for This Position
                         </button>
-                    </form>
+                        <partial name="_DemoReadOnlyNotice" />
+                    </div>
 
                     <div class="small text-muted text-center mb-2">
                         Need to update your documents first?
