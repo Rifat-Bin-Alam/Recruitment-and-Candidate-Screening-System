@@ -3,164 +3,161 @@
 @inject SignInManager<ApplicationUser> SignInManager
 
 @{
-    ViewData["Title"] = "TalentScreen - Modern Recruitment & Candidate Screening Platform";
+    ViewData["Title"] = "TalentScreen — Intelligent Recruitment & Screening Platform";
 }
 
-<div class="container py-3 py-lg-4">
-    
-    <!-- 1. COMPACT HERO SECTION -->
-    <div class="landing-hero border-bottom pb-4 pb-lg-5 mb-4 mb-lg-5">
-        <div class="row align-items-center g-4 g-lg-5">
-            
-            <div class="col-lg-7">
-                <!-- Eyebrow Badge -->
-                <div class="d-inline-flex align-items-center gap-2 px-2.5 py-1 rounded-pill bg-primary-subtle text-primary border border-primary-subtle small fw-semibold mb-3">
-                    <span class="badge bg-primary text-white rounded-pill px-2" style="font-size: 0.68rem;">.NET 10 MVC</span>
-                    <span style="font-size: 0.78rem;">Automated Candidate Screening Platform</span>
+<!-- ═══════════════════════════════════════════════════════
+     HERO SECTION — Full-width immersive gradient
+     ═══════════════════════════════════════════════════════ -->
+<section class="position-relative overflow-hidden" style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #0f172a 100%); margin-top: -1.5rem;">
+    <!-- Animated orbs -->
+    <div class="position-absolute" style="top: -100px; left: 20%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(99,102,241,0.15), transparent 60%); animation: orbFloat 8s ease-in-out infinite; pointer-events: none;"></div>
+    <div class="position-absolute" style="bottom: -60px; right: 15%; width: 400px; height: 400px; background: radial-gradient(circle, rgba(6,182,212,0.12), transparent 60%); animation: orbFloat 10s ease-in-out infinite reverse; pointer-events: none;"></div>
+    <div class="position-absolute" style="top: 50%; left: 60%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(244,63,94,0.08), transparent 60%); animation: orbFloat 12s ease-in-out infinite; pointer-events: none;"></div>
+
+    <div class="container position-relative" style="z-index: 1; padding-top: 5rem; padding-bottom: 5.5rem;">
+        <div class="row align-items-center g-5">
+
+            <!-- Left: Text Content -->
+            <div class="col-lg-6 reveal-left">
+                <!-- Eyebrow -->
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill mb-4" style="background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.3);">
+                    <span class="badge rounded-pill px-2 py-1" style="background: linear-gradient(135deg, #6366f1, #8b5cf6); font-size: 0.65rem; color: #fff;">.NET 10 MVC</span>
+                    <span style="font-size: 0.78rem; color: #c7d2fe; font-weight: 600;">AI-Powered Screening Engine</span>
                 </div>
 
-                <!-- Main Heading -->
-                <h1 class="display-6 display-lg-5 fw-bold text-slate-900 tracking-tight lh-tight mb-3">
-                    Intelligent Hiring, Automated Candidate Screening
+                <h1 class="display-5 fw-bold mb-3" style="color: #ffffff; letter-spacing: -0.03em; line-height: 1.1;">
+                    Hire Smarter with <br>
+                    <span class="gradient-text" style="background: linear-gradient(135deg, #818cf8, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Intelligent Screening</span>
                 </h1>
 
-                <!-- Concise 2-line Description -->
-                <p class="text-slate-600 mb-4" style="line-height: 1.6; font-size: 1rem;">
-                    A modern recruitment system built for structured job requisitions, verified candidate dossiers, automated CV matching, and formal appointment offers.
+                <p class="mb-4" style="color: #94a3b8; font-size: 1.05rem; line-height: 1.7; max-width: 480px;">
+                    A next-generation recruitment platform with structured job requisitions, verified candidate profiles, automated CV matching, and formal offer management.
                 </p>
 
-                <!-- Two Clear Calls to Action (Role-Aware) -->
-                <div class="d-flex flex-wrap align-items-center gap-2.5 mb-4">
+                <!-- CTAs -->
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
                     @if (SignInManager.IsSignedIn(User))
                     {
                         @if (User.IsInRole(RoleNames.Candidate))
                         {
-                            <a asp-controller="Candidate"
-                               asp-action="Dashboard"
-                               class="btn btn-primary px-4 py-2 shadow-sm">
-                                <i class="bi bi-speedometer2 me-1.5"></i>Candidate Dashboard
+                            <a asp-controller="Candidate" asp-action="Dashboard"
+                               class="btn btn-primary btn-lg px-4 py-2.5 shadow-lg">
+                                <i class="bi bi-speedometer2 me-2"></i>My Dashboard
                             </a>
-
-                            <a asp-controller="CandidateJobs"
-                               asp-action="Index"
-                               class="btn btn-outline-secondary px-4 py-2">
-                                <i class="bi bi-search me-1.5"></i>Browse Open Jobs
+                            <a asp-controller="CandidateJobs" asp-action="Index"
+                               class="btn px-4 py-2.5" style="color: #c7d2fe; border: 1.5px solid rgba(99,102,241,0.4); background: rgba(99,102,241,0.08);">
+                                <i class="bi bi-search me-2"></i>Browse Jobs
                             </a>
                         }
                         else if (User.IsInRole(RoleNames.HRManager))
                         {
-                            <a asp-controller="HRDashboard"
-                               asp-action="Index"
-                               class="btn btn-primary px-4 py-2 shadow-sm">
-                                <i class="bi bi-shield-lock me-1.5"></i>HR Command Center
+                            <a asp-controller="HRDashboard" asp-action="Index"
+                               class="btn btn-primary btn-lg px-4 py-2.5 shadow-lg">
+                                <i class="bi bi-shield-lock me-2"></i>HR Command Center
                             </a>
-
-                            <a asp-controller="HRApplications"
-                               asp-action="Index"
-                               class="btn btn-outline-secondary px-4 py-2">
-                                <i class="bi bi-people me-1.5"></i>Review Applications
+                            <a asp-controller="HRApplications" asp-action="Index"
+                               class="btn px-4 py-2.5" style="color: #c7d2fe; border: 1.5px solid rgba(99,102,241,0.4); background: rgba(99,102,241,0.08);">
+                                <i class="bi bi-people me-2"></i>Review Applications
                             </a>
                         }
                     }
                     else
                     {
-                        <a asp-controller="CandidateJobs"
-                           asp-action="Index"
-                           class="btn btn-primary px-4 py-2 shadow-sm">
-                            <i class="bi bi-search me-1.5"></i>Explore Open Positions
+                        <a asp-controller="CandidateJobs" asp-action="Index"
+                           class="btn btn-primary btn-lg px-4 py-2.5 shadow-lg">
+                            <i class="bi bi-search me-2"></i>Explore Positions
                         </a>
-
-                        <a asp-area="Identity"
-                           asp-page="/Account/Login"
-                           class="btn btn-outline-secondary px-4 py-2">
-                            <i class="bi bi-box-arrow-in-right me-1.5"></i>Sign In
+                        <a asp-area="Identity" asp-page="/Account/Login"
+                           class="btn px-4 py-2.5" style="color: #c7d2fe; border: 1.5px solid rgba(99,102,241,0.4); background: rgba(99,102,241,0.08);">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
                         </a>
-
-                        <a asp-area="Identity"
-                           asp-page="/Account/Register"
-                           class="btn btn-link text-slate-600 text-decoration-none px-2 d-none d-sm-inline-flex align-items-center">
-                            Register as Candidate <i class="bi bi-arrow-right ms-1"></i>
+                        <a asp-area="Identity" asp-page="/Account/Register"
+                           class="text-decoration-none d-none d-sm-inline-flex align-items-center gap-1" style="color: #94a3b8; font-weight: 600; font-size: 0.9rem;">
+                            Create Account <i class="bi bi-arrow-right"></i>
                         </a>
                     }
                 </div>
 
-                <!-- Trust / Capability Micro Badges -->
-                <div class="d-flex flex-wrap align-items-center gap-3 pt-3 border-top text-slate-600 small">
-                    <div class="d-flex align-items-center gap-1.5">
-                        <i class="bi bi-shield-check text-success"></i>
+                <!-- Trust badges -->
+                <div class="d-flex flex-wrap gap-4 pt-4" style="border-top: 1px solid rgba(99,102,241,0.15);">
+                    <div class="d-flex align-items-center gap-2" style="color: #94a3b8; font-size: 0.82rem;">
+                        <i class="bi bi-shield-check" style="color: #10b981;"></i>
                         <span>Verified Dossiers</span>
                     </div>
-                    <span class="text-slate-300 d-none d-sm-inline">&bull;</span>
-                    <div class="d-flex align-items-center gap-1.5">
-                        <i class="bi bi-cpu text-primary"></i>
-                        <span>Automated Screening</span>
+                    <div class="d-flex align-items-center gap-2" style="color: #94a3b8; font-size: 0.82rem;">
+                        <i class="bi bi-cpu" style="color: #6366f1;"></i>
+                        <span>AI Screening</span>
                     </div>
-                    <span class="text-slate-300 d-none d-sm-inline">&bull;</span>
-                    <div class="d-flex align-items-center gap-1.5">
-                        <i class="bi bi-file-earmark-check text-info"></i>
-                        <span>Formal Offer Letters</span>
+                    <div class="d-flex align-items-center gap-2" style="color: #94a3b8; font-size: 0.82rem;">
+                        <i class="bi bi-file-earmark-check" style="color: #06b6d4;"></i>
+                        <span>Formal Offers</span>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Visual Micro-Preview Card -->
-            <div class="col-lg-5">
-                <div class="landing-preview-card p-3 p-md-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+            <!-- Right: Interactive Preview Card -->
+            <div class="col-lg-6 reveal-right">
+                <div class="landing-preview-card p-4 float-animation" style="max-width: 460px; margin-left: auto;">
+                    <!-- Card header -->
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-3" style="border-bottom: 1px solid #e2e8f0;">
                         <div class="d-flex align-items-center gap-2">
-                            <span class="rcss-brand-icon" style="width: 26px; height: 26px;">
-                                <i class="bi bi-cpu" style="font-size: 13px;"></i>
-                            </span>
-                            <span class="fw-bold text-slate-900 small">CV Screening Engine</span>
+                            <div class="rcss-brand-icon" style="width: 30px; height: 30px;">
+                                <i class="bi bi-cpu" style="font-size: 14px;"></i>
+                            </div>
+                            <span class="fw-bold small" style="color: #0f172a;">CV Screening Engine</span>
                         </div>
-                        <span class="status-pill status-pill-success" style="font-size: 0.7rem; padding: 2px 7px;">
+                        <span class="status-pill status-pill-success" style="font-size: 0.68rem;">
                             <span class="status-dot"></span>Evaluated
                         </span>
                     </div>
 
-                    <!-- Simulated Match Card -->
-                    <div class="p-3 rounded-3 bg-light border mb-3">
+                    <!-- Match card -->
+                    <div class="p-3 rounded-3 mb-3" style="background: linear-gradient(135deg, #f8fafc, #eef2ff); border: 1px solid #e0e7ff;">
                         <div class="d-flex justify-content-between align-items-start mb-2">
                             <div>
-                                <h6 class="fw-bold text-slate-900 mb-0">Senior Software Engineer</h6>
-                                <span class="text-slate-500 small" style="font-size: 0.75rem;">Requisition #REQ-2026-04</span>
+                                <h6 class="fw-bold mb-0" style="color: #0f172a;">Senior Software Engineer</h6>
+                                <span style="color: #64748b; font-size: 0.75rem;">Requisition #REQ-2026-04</span>
                             </div>
-                            <span class="badge bg-success text-white px-2 py-1 fw-bold" style="font-size: 0.8rem;">
+                            <span class="badge px-2 py-1 fw-bold" style="background: linear-gradient(135deg, #10b981, #059669); color: white; font-size: 0.82rem; border-radius: 8px;">
                                 92% Match
                             </span>
                         </div>
-
-                        <!-- Matched Skills Chips -->
                         <div class="d-flex flex-wrap gap-1 mt-2">
-                            <span class="skill-tag" style="font-size: 0.7rem; padding: 2px 6px;">.NET 10</span>
-                            <span class="skill-tag" style="font-size: 0.7rem; padding: 2px 6px;">C# MVC</span>
-                            <span class="skill-tag" style="font-size: 0.7rem; padding: 2px 6px;">Entity Framework</span>
-                            <span class="skill-tag" style="font-size: 0.7rem; padding: 2px 6px;">SQLite</span>
+                            <span class="skill-tag" style="font-size: 0.68rem; padding: 2px 8px;">.NET 10</span>
+                            <span class="skill-tag" style="font-size: 0.68rem; padding: 2px 8px;">C# MVC</span>
+                            <span class="skill-tag" style="font-size: 0.68rem; padding: 2px 8px;">Entity Framework</span>
+                            <span class="skill-tag" style="font-size: 0.68rem; padding: 2px 8px;">SQLite</span>
                         </div>
                     </div>
 
-                    <!-- Pipeline Mini Steps -->
-                    <div class="row g-2 text-center small">
+                    <!-- Pipeline steps -->
+                    <div class="row g-2 text-center">
                         <div class="col-4">
-                            <div class="p-2 rounded border bg-white">
-                                <i class="bi bi-file-earmark-pdf text-danger d-block mb-1"></i>
-                                <span class="fw-semibold text-slate-800 d-block" style="font-size: 0.72rem;">Resume PDF</span>
-                                <span class="text-success" style="font-size: 0.68rem;">Verified</span>
+                            <div class="p-2 rounded-3" style="background: white; border: 1px solid #e2e8f0;">
+                                <div class="d-flex align-items-center justify-content-center mb-1" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #fef2f2, #fee2e2); margin: 0 auto;">
+                                    <i class="bi bi-file-earmark-pdf" style="color: #ef4444; font-size: 0.85rem;"></i>
+                                </div>
+                                <span class="d-block fw-semibold" style="font-size: 0.7rem; color: #1e293b;">Resume</span>
+                                <span style="font-size: 0.65rem; color: #10b981; font-weight: 600;">Verified</span>
                             </div>
                         </div>
                         <div class="col-4">
-                            <div class="p-2 rounded border bg-white">
-                                <i class="bi bi-robot text-primary d-block mb-1"></i>
-                                <span class="fw-semibold text-slate-800 d-block" style="font-size: 0.72rem;">Benchmark</span>
-                                <span class="text-success" style="font-size: 0.68rem;">Passed</span>
+                            <div class="p-2 rounded-3" style="background: white; border: 1px solid #e2e8f0;">
+                                <div class="d-flex align-items-center justify-content-center mb-1" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #eef2ff, #e0e7ff); margin: 0 auto;">
+                                    <i class="bi bi-robot" style="color: #6366f1; font-size: 0.85rem;"></i>
+                                </div>
+                                <span class="d-block fw-semibold" style="font-size: 0.7rem; color: #1e293b;">Benchmark</span>
+                                <span style="font-size: 0.65rem; color: #10b981; font-weight: 600;">Passed</span>
                             </div>
                         </div>
                         <div class="col-4">
-                            <div class="p-2 rounded border bg-white">
-                                <i class="bi bi-award text-success d-block mb-1"></i>
-                                <span class="fw-semibold text-slate-800 d-block" style="font-size: 0.72rem;">Decision</span>
-                                <span class="text-primary" style="font-size: 0.68rem;">Shortlisted</span>
+                            <div class="p-2 rounded-3" style="background: white; border: 1px solid #e2e8f0;">
+                                <div class="d-flex align-items-center justify-content-center mb-1" style="width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #ecfdf5, #d1fae5); margin: 0 auto;">
+                                    <i class="bi bi-award" style="color: #10b981; font-size: 0.85rem;"></i>
+                                </div>
+                                <span class="d-block fw-semibold" style="font-size: 0.7rem; color: #1e293b;">Decision</span>
+                                <span style="font-size: 0.65rem; color: #6366f1; font-weight: 600;">Shortlisted</span>
                             </div>
                         </div>
                     </div>
@@ -170,131 +167,128 @@
         </div>
     </div>
 
-    <!-- 2. CONCISE FEATURE SECTION (4 CARDS) -->
-    <div class="mb-5">
-        <div class="text-center max-w-xl mx-auto mb-4">
-            <h3 class="fw-bold text-slate-900 tracking-tight mb-2">Core Platform Capabilities</h3>
-            <p class="text-slate-500 small mb-0">Built specifically for reliable recruitment operations and candidate screening workflows.</p>
+    <!-- Wave divider -->
+    <div style="position: absolute; bottom: -1px; left: 0; right: 0; overflow: hidden; line-height: 0;">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width: 100%; height: 60px;">
+            <path d="M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 L1200,120 L0,120 Z" fill="#f0f2f7"></path>
+        </svg>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════
+     FEATURES SECTION
+     ═══════════════════════════════════════════════════════ -->
+<div class="container py-5">
+    <div class="text-center mb-5 reveal">
+        <span class="status-pill status-pill-info mb-3 d-inline-flex">Platform Capabilities</span>
+        <h2 class="fw-bold tracking-tight mb-2" style="color: #0f172a;">Core Platform Capabilities</h2>
+        <p class="text-slate-500 mb-0" style="max-width: 540px; margin: 0 auto;">Built specifically for reliable recruitment operations and structured candidate screening.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal delay-1">
+            <div class="landing-feature-card text-center">
+                <div class="icon-box icon-box-primary mx-auto mb-3">
+                    <i class="bi bi-briefcase fs-5"></i>
+                </div>
+                <h5 class="fw-bold fs-6 mb-2" style="color: #0f172a;">Smart Requisitions</h5>
+                <p class="text-slate-600 small mb-0">Publish positions with customizable qualification benchmarks, technical skills, and application deadlines.</p>
+            </div>
         </div>
-
-        <div class="row g-3 g-lg-4">
-            <!-- Feature 1 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="landing-feature-card">
-                    <div class="icon-box icon-box-primary mb-3">
-                        <i class="bi bi-briefcase fs-5"></i>
-                    </div>
-                    <h5 class="fw-bold text-slate-900 fs-6 mb-2">Smart Requisitions</h5>
-                    <p class="text-slate-600 small mb-0">
-                        Publish positions with customizable qualification benchmarks, technical skills, and application deadlines.
-                    </p>
+        <div class="col-md-6 col-lg-3 reveal delay-2">
+            <div class="landing-feature-card text-center">
+                <div class="icon-box icon-box-warning mx-auto mb-3">
+                    <i class="bi bi-robot fs-5"></i>
                 </div>
+                <h5 class="fw-bold fs-6 mb-2" style="color: #0f172a;">Automated CV Matching</h5>
+                <p class="text-slate-600 small mb-0">Evaluates candidate qualifications directly against job requirements with transparent scoring.</p>
             </div>
-
-            <!-- Feature 2 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="landing-feature-card">
-                    <div class="icon-box icon-box-warning mb-3">
-                        <i class="bi bi-robot fs-5"></i>
-                    </div>
-                    <h5 class="fw-bold text-slate-900 fs-6 mb-2">Automated CV Matching</h5>
-                    <p class="text-slate-600 small mb-0">
-                        Evaluates candidate qualifications directly against job requirements with transparent scoring and recommendations.
-                    </p>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal delay-3">
+            <div class="landing-feature-card text-center">
+                <div class="icon-box icon-box-success mx-auto mb-3">
+                    <i class="bi bi-shield-lock fs-5"></i>
                 </div>
+                <h5 class="fw-bold fs-6 mb-2" style="color: #0f172a;">Secure Document Vault</h5>
+                <p class="text-slate-600 small mb-0">Isolated storage for candidate resumes, verified photo IDs, and signatures with security guards.</p>
             </div>
-
-            <!-- Feature 3 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="landing-feature-card">
-                    <div class="icon-box icon-box-success mb-3">
-                        <i class="bi bi-shield-lock fs-5"></i>
-                    </div>
-                    <h5 class="fw-bold text-slate-900 fs-6 mb-2">Secure Document Vault</h5>
-                    <p class="text-slate-600 small mb-0">
-                        Isolated storage for candidate resumes, verified photo IDs, and signatures with path traversal guards.
-                    </p>
+        </div>
+        <div class="col-md-6 col-lg-3 reveal delay-4">
+            <div class="landing-feature-card text-center">
+                <div class="icon-box icon-box-neutral mx-auto mb-3">
+                    <i class="bi bi-award fs-5"></i>
                 </div>
-            </div>
-
-            <!-- Feature 4 -->
-            <div class="col-md-6 col-lg-3">
-                <div class="landing-feature-card">
-                    <div class="icon-box icon-box-neutral mb-3">
-                        <i class="bi bi-award fs-5"></i>
-                    </div>
-                    <h5 class="fw-bold text-slate-900 fs-6 mb-2">Offer Coordination</h5>
-                    <p class="text-slate-600 small mb-0">
-                        Generate formal employment offers, set candidate response deadlines, and coordinate joining dates.
-                    </p>
-                </div>
+                <h5 class="fw-bold fs-6 mb-2" style="color: #0f172a;">Offer Coordination</h5>
+                <p class="text-slate-600 small mb-0">Generate formal employment offers, set response deadlines, and coordinate joining dates seamlessly.</p>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- 3. COMPACT HOW IT WORKS SECTION (3 STEPS) -->
-    <div class="card border shadow-sm p-4 p-md-5 bg-white mb-5">
+<!-- ═══════════════════════════════════════════════════════
+     HOW IT WORKS
+     ═══════════════════════════════════════════════════════ -->
+<div class="container pb-5">
+    <div class="card border-0 shadow-sm p-4 p-lg-5 reveal" style="background: linear-gradient(135deg, #ffffff, #f8fafc); border: 1px solid #e2e8f0 !important;">
         <div class="row align-items-center g-4">
-            
-            <div class="col-lg-4">
+            <div class="col-lg-4 reveal-left">
                 <span class="status-pill status-pill-info mb-2">Hiring Workflow</span>
-                <h4 class="fw-bold text-slate-900 tracking-tight mb-2">How TalentScreen Works</h4>
+                <h4 class="fw-bold tracking-tight mb-2" style="color: #0f172a;">How TalentScreen Works</h4>
                 <p class="text-slate-600 small mb-0">
                     A streamlined three-step workflow ensuring fair, transparent, and structured candidate evaluation from application to appointment.
                 </p>
             </div>
-
             <div class="col-lg-8">
                 <div class="row g-3">
-                    <div class="col-md-4">
-                        <div class="p-3 rounded-3 bg-light border h-100">
+                    <div class="col-md-4 reveal delay-1">
+                        <div class="p-3 rounded-3 h-100" style="background: linear-gradient(135deg, #eef2ff, #f8fafc); border: 1px solid #e0e7ff;">
                             <div class="step-number-badge mb-2">1</div>
-                            <h6 class="fw-bold text-slate-900 mb-1">Create Dossier &amp; Apply</h6>
+                            <h6 class="fw-bold mb-1" style="color: #0f172a;">Create Dossier &amp; Apply</h6>
                             <p class="text-slate-600 small mb-0">Candidates build a verified profile with education, CV, and credentials once.</p>
                         </div>
                     </div>
-
-                    <div class="col-md-4">
-                        <div class="p-3 rounded-3 bg-light border h-100">
-                            <div class="step-number-badge mb-2">2</div>
-                            <h6 class="fw-bold text-slate-900 mb-1">Automated Screening</h6>
+                    <div class="col-md-4 reveal delay-2">
+                        <div class="p-3 rounded-3 h-100" style="background: linear-gradient(135deg, #ecfeff, #f8fafc); border: 1px solid #a5f3fc;">
+                            <div class="step-number-badge mb-2" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">2</div>
+                            <h6 class="fw-bold mb-1" style="color: #0f172a;">Automated Screening</h6>
                             <p class="text-slate-600 small mb-0">CVs are evaluated against position benchmark requirements and scored.</p>
                         </div>
                     </div>
-
-                    <div class="col-md-4">
-                        <div class="p-3 rounded-3 bg-light border h-100">
-                            <div class="step-number-badge mb-2">3</div>
-                            <h6 class="fw-bold text-slate-900 mb-1">Review &amp; Formal Offer</h6>
+                    <div class="col-md-4 reveal delay-3">
+                        <div class="p-3 rounded-3 h-100" style="background: linear-gradient(135deg, #ecfdf5, #f8fafc); border: 1px solid #a7f3d0;">
+                            <div class="step-number-badge mb-2" style="background: linear-gradient(135deg, #10b981, #059669);">3</div>
+                            <h6 class="fw-bold mb-1" style="color: #0f172a;">Review &amp; Formal Offer</h6>
                             <p class="text-slate-600 small mb-0">HR reviews shortlisted applicants and extends formalized appointment letters.</p>
                         </div>
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
+</div>
 
-    <!-- 4. BOTTOM CALL TO ACTION BANNER -->
-    <div class="card border shadow-sm p-4 bg-white text-center text-md-start">
+<!-- ═══════════════════════════════════════════════════════
+     BOTTOM CTA
+     ═══════════════════════════════════════════════════════ -->
+<div class="container pb-5">
+    <div class="card border-0 p-4 text-center text-md-start reveal" style="background: linear-gradient(135deg, #1e1b4b, #312e81); border: 1px solid rgba(99,102,241,0.3) !important;">
         <div class="row align-items-center g-3">
             <div class="col-md-8">
-                <h6 class="fw-bold text-slate-900 mb-1">
-                    <i class="bi bi-briefcase text-primary me-2"></i>Explore Current Career Opportunities
-                </h6>
-                <p class="text-slate-600 small mb-0">
+                <h5 class="fw-bold mb-1" style="color: #ffffff;">
+                    <i class="bi bi-briefcase me-2" style="color: #818cf8;"></i>Explore Current Career Opportunities
+                </h5>
+                <p class="small mb-0" style="color: #a5b4fc;">
                     Browse active job circulars or sign in to your dashboard to manage existing applications and offers.
                 </p>
             </div>
             <div class="col-md-4 text-md-end d-flex flex-wrap justify-content-center justify-content-md-end gap-2">
-                <a asp-controller="CandidateJobs" asp-action="Index" class="btn btn-primary btn-sm px-3 shadow-sm">
-                    View Open Positions &rarr;
+                <a asp-controller="CandidateJobs" asp-action="Index" class="btn btn-primary btn-sm px-4 shadow-lg">
+                    View Positions &rarr;
                 </a>
-                <a asp-controller="Home" asp-action="Privacy" class="btn btn-outline-secondary btn-sm px-3">
+                <a asp-controller="Home" asp-action="Privacy" class="btn btn-sm px-3" style="color: #c7d2fe; border: 1px solid rgba(99,102,241,0.4);">
                     Security Policy
                 </a>
             </div>
         </div>
     </div>
-
 </div>

@@ -68,7 +68,7 @@
                 </div>
 
                 <div class="card-body p-4">
-                    <form asp-action="Create" method="post">
+                    <form asp-action="Create" method="post" onsubmit="return false;">
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="applicationId" value="@application?.Id" />
 
@@ -121,10 +121,11 @@
                             <a asp-action="Index" class="btn btn-outline-secondary px-3">
                                 Cancel
                             </a>
-                            <button type="submit" class="btn btn-primary px-4 shadow-sm">
-                                <i class="bi bi-send-check me-1"></i>Issue Offer
+                            <button type="button" class="btn btn-primary px-4 shadow-sm ts-crud-disabled" disabled aria-disabled="true" title="Disabled to prevent unauthorized database access">
+                                <i class="bi bi-lock-fill me-1"></i>Issue Offer
                             </button>
                         </div>
+                        <partial name="_DemoReadOnlyNotice" />
                     </form>
                 </div>
             </div>

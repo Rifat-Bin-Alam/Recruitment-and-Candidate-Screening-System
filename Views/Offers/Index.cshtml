@@ -50,6 +50,11 @@
         </div>
     }
 
+    <!-- Demo Protection Notice -->
+    <div class="mb-4">
+        <partial name="_DemoReadOnlyNotice" />
+    </div>
+
     <!-- Shortlisted Candidates Table -->
     <div class="table-container">
         <div class="card-header bg-white border-bottom py-3">
@@ -150,11 +155,13 @@
                                     <td class="text-end pe-3">
                                         @if (application.Offer == null)
                                         {
-                                            <a asp-action="Create"
-                                               asp-route-applicationId="@application.Id"
-                                               class="btn btn-sm btn-primary px-3 shadow-sm">
-                                                <i class="bi bi-plus-lg me-1"></i>Create Offer
-                                            </a>
+                                            <button type="button"
+                                                    class="btn btn-sm btn-primary px-3 shadow-sm ts-crud-disabled"
+                                                    disabled
+                                                    aria-disabled="true"
+                                                    title="Disabled to prevent unauthorized database access">
+                                                <i class="bi bi-lock-fill me-1"></i>Create Offer
+                                            </button>
                                         }
                                         else
                                         {

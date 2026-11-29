@@ -6,26 +6,26 @@
 
 <div class="auth-wrapper">
     <div class="auth-card auth-card-wide">
-        
+
         <!-- Header -->
-        <div class="text-center mb-3 mb-md-4">
-            <div class="rcss-brand-icon mx-auto mb-2" style="width: 42px; height: 42px;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+        <div class="text-center mb-4">
+            <div class="rcss-brand-icon mx-auto mb-3" style="width: 48px; height: 48px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor" viewBox="0 0 16 16">
                     <path d="M1 14s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
                     <path fill-rule="evenodd" d="M13.5 5a.5.5 0 0 1 .5.5V7h1.5a.5.5 0 0 1 0 1H14v1.5a.5.5 0 0 1-1 0V8h-1.5a.5.5 0 0 1 0-1H13V5.5a.5.5 0 0 1 .5-.5"/>
                     <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/>
                 </svg>
             </div>
-            <h3 class="fw-bold text-slate-900 tracking-tight auth-header-title mb-1">Candidate Onboarding</h3>
+            <h3 class="fw-bold tracking-tight auth-header-title mb-1" style="color: #0f172a;">Candidate <span class="gradient-text">Onboarding</span></h3>
             <p class="text-slate-500 small auth-header-subtitle mb-0">Create your account to apply for positions and track screening</p>
         </div>
 
-        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            
-            <div asp-validation-summary="ModelOnly" class="alert alert-danger small p-2.5 mb-3" role="alert"></div>
+        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" onsubmit="return false;">
 
-            <!-- Email Input -->
-            <div class="mb-2.5 mb-md-3">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger small p-2.5 mb-3" role="alert" style="border-radius: 10px;"></div>
+
+            <!-- Email -->
+            <div class="mb-3">
                 <label asp-for="Input.Email" class="form-label">
                     Email Address <span class="required-dot">*</span>
                 </label>
@@ -41,8 +41,8 @@
                 <span asp-validation-for="Input.Email" class="text-danger small"></span>
             </div>
 
-            <!-- Password Input -->
-            <div class="mb-2.5 mb-md-3">
+            <!-- Password -->
+            <div class="mb-3">
                 <label asp-for="Input.Password" class="form-label">
                     Password <span class="required-dot">*</span>
                 </label>
@@ -58,7 +58,7 @@
             </div>
 
             <!-- Confirm Password -->
-            <div class="mb-3 mb-md-3.5">
+            <div class="mb-4">
                 <label asp-for="Input.ConfirmPassword" class="form-label">
                     Confirm Password <span class="required-dot">*</span>
                 </label>
@@ -74,15 +74,22 @@
             </div>
 
             <!-- Submit -->
-            <button id="registerSubmit" type="submit" class="btn btn-primary w-100 py-2 py-md-2.5 fw-semibold shadow-sm">
-                <i class="bi bi-check2-circle me-1.5"></i>Create Candidate Account
+            <button id="registerSubmit"
+                    type="button"
+                    class="btn btn-primary w-100 py-2.5 fw-semibold shadow-sm ts-crud-disabled"
+                    style="font-size: 0.95rem;"
+                    disabled
+                    aria-disabled="true"
+                    title="Disabled to prevent unauthorized database access">
+                <i class="bi bi-lock-fill me-1.5"></i>Create Candidate Account
             </button>
-            
+            <partial name="_DemoReadOnlyNotice" />
+
         </form>
 
-        <div class="text-center mt-3 mt-md-3.5 pt-2.5 border-top small text-slate-600">
-            <span class="d-inline-block">Already have an account?</span>
-            <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="text-primary fw-semibold text-decoration-none text-nowrap ms-1">
+        <div class="text-center mt-3 pt-3 small" style="border-top: 1px solid #e2e8f0; color: #475569;">
+            <span>Already have an account?</span>
+            <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="fw-semibold text-decoration-none text-nowrap ms-1" style="color: #6366f1;">
                 Sign In here&nbsp;&rarr;
             </a>
         </div>

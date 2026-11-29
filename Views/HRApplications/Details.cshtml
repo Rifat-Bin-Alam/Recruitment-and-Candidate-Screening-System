@@ -436,21 +436,18 @@
                     <!-- Run / Re-Evaluate Action Bar -->
                     @if (currentCV != null && Model.JobCircular?.JobRequirement != null)
                     {
-                        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 p-3 bg-light rounded-3 border mb-4">
-                            <div>
-                                <strong class="text-slate-900 d-block">Automated CV Screening</strong>
-                                <span class="text-muted small">Parse candidate credentials and match against requisition benchmark.</span>
-                            </div>
+                        <div class="p-3 bg-light rounded-3 border mb-4">
+                            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+                                <div>
+                                    <strong class="text-slate-900 d-block">Automated CV Screening</strong>
+                                    <span class="text-muted small">Parse candidate credentials and match against requisition benchmark.</span>
+                                </div>
 
-                            <form asp-controller="HRApplications"
-                                  asp-action="AIMatch"
-                                  asp-route-id="@Model.Id"
-                                  method="post">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="btn btn-dark btn-sm px-3 shadow-sm">
-                                    <i class="bi bi-gear-wide-connected me-1"></i>@(aiResult == null ? "Run Screening Evaluation" : "Re-evaluate Candidate")
+                                <button type="button" class="btn btn-dark btn-sm px-3 shadow-sm ts-crud-disabled" disabled aria-disabled="true" title="Disabled to prevent unauthorized database access">
+                                    <i class="bi bi-lock-fill me-1"></i>@(aiResult == null ? "Run Screening Evaluation" : "Re-evaluate Candidate")
                                 </button>
-                            </form>
+                            </div>
+                            <partial name="_DemoReadOnlyNotice" />
                         </div>
                     }
                     else
